@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aditya Deshmukh · Data Engineer</title>
-  <meta name="description" content="Data engineer in Chicago building cloud data pipelines and platforms on AWS, Databricks, and Palantir Foundry. $120K+ in annual platform savings, 60% faster processing.">
+  <meta name="description" content="Data engineer in Chicago building cloud data pipelines and platforms on AWS, Databricks, and Palantir Foundry. $2.39M in annualized platform savings through FinOps.">
   <meta name="theme-color" content="#1A1C21">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1C21'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23E14658'%3E$%3C/text%3E%3Crect x='19' y='9' width='6' height='14' fill='%23E14658'/%3E%3C/svg%3E">
 
@@ -187,7 +187,7 @@
     @media (min-width: 640px) { .card { padding: 2rem; } .card.lead { padding: 2.5rem; } }
     @media (min-width: 1024px) {
       .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-7 { grid-column: span 7; }
-      .span-6 { grid-column: span 6; } .card.lead { grid-column: span 8; grid-row: span 2; }
+      .span-6 { grid-column: span 6; } .card.lead { grid-column: span 8; }
     }
     .card h3 { font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: .5rem; }
     .card.lead h3 { font-size: 1.875rem; letter-spacing: -.03em; }
@@ -394,7 +394,7 @@
           <article class="panel card lead" data-reveal>
             <h3>Cloud infrastructure modernization</h3>
             <p class="meta">Cloud networking · The Hertz Corporation</p>
-            <p class="desc">Moved 10 critical data sources off fragile agent-based connections onto direct AWS VPC Endpoint and PrivateLink architecture, including the first implementations for Databricks and FileNet, with zero downtime.</p>
+            <p class="desc">Architected direct AWS VPC Endpoint and PrivateLink connections for 10 critical internal data sources, including the first implementations for Databricks and FileNet, with zero downtime.</p>
             <div class="flow" aria-label="How the migration works">
               <span class="chip">Databricks, S3, Kinesis</span>
               <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
@@ -405,7 +405,7 @@
               <span class="chip">Zero-downtime cutover</span>
             </div>
             <ul class="dots">
-              <li>Replaced agent-based connections that broke regularly with direct, private cloud links for 10 data sources.</li>
+              <li>Direct, private cloud links for Databricks, FileNet, AWS S3, Kinesis, MSSQL, and JDBC sources, with IP whitelisting and firewall coordination.</li>
               <li>Pioneered the VPC Endpoint and PrivateLink pattern for Databricks and FileNet integration.</li>
               <li>Saved the team 36+ hours a year of connection maintenance and babysitting.</li>
             </ul>
@@ -415,31 +415,33 @@
           </article>
 
           <article class="panel card span-4" data-reveal>
-            <p class="stat">$120K</p>
-            <h3>Platform cost optimization</h3>
-            <p class="meta">Data platform · The Hertz Corporation</p>
-            <p class="desc">Reworked how data moved and was processed across the platform: $120K a year saved, and everything runs 60% faster.</p>
+            <p class="stat">$2.39M</p>
+            <h3>Platform FinOps</h3>
+            <p class="meta">Cost optimization · The Hertz Corporation</p>
+            <p class="desc">Took total platform cost from $939K to $740K a month in two months: $199K saved monthly, $2.39M annualized.</p>
+            <ul class="dots">
+              <li>2024: daily compute burn from $18K to under $10K.</li>
+              <li>2026: daily compute burn from $32K to under $25K.</li>
+            </ul>
           </article>
 
-          <article class="panel card span-4" data-reveal style="--delay:100ms">
-            <p class="stat">70GB+</p>
-            <h3>Real-time analytics platform</h3>
-            <p class="meta">Streaming and batch · FCA Stellantis</p>
-            <p class="desc">Pipelines processing 70GB+ a day, serving 10K+ active users with sub-second queries across batch and streaming.</p>
+          <article class="panel card span-7" data-reveal>
+            <h3>Data medallion setup in Databricks &amp; Palantir migration</h3>
+            <p class="meta">Data integration · The Hertz Corporation</p>
+            <p class="desc">Built the medallion data setup in Databricks and connected it to Palantir Foundry for the migration.</p>
+            <ul class="dots">
+              <li>Set up S3 credential vending between Palantir and Databricks for all workflows.</li>
+              <li>Set up Databricks Lakehouse RT for Palantir.</li>
+              <li>Moved tables from Parquet to Iceberg tables and exposed Databricks data in Foundry as virtual tables.</li>
+            </ul>
+            <div class="foot" style="padding-top:2rem"><p class="tech"><b>Built with</b> Databricks, Palantir Foundry, AWS S3, Iceberg, virtual tables</p></div>
           </article>
 
-          <article class="panel card span-5" data-reveal>
-            <h3>RAC Directory app</h3>
-            <p class="meta">Internal tooling · The Hertz Corporation</p>
-            <p class="desc">A Palantir Foundry app that replaced a painful Excel process for 25 people. It now handles 10,000+ records automatically.</p>
-            <div class="foot"><p class="tech"><b>Built with</b> Palantir Foundry, Python</p></div>
-          </article>
-
-          <article class="panel card span-7" data-reveal style="--delay:100ms">
-            <h3>DEV and PROD environments at scale</h3>
-            <p class="meta">Platform engineering · The Hertz Corporation</p>
-            <p class="desc">Set up proper development and production environments for 15 use cases supporting 8,000+ users. Before this, people were basically testing in production.</p>
-            <div class="foot"><p class="tech"><b>Built with</b> Palantir Foundry, Databricks, Airflow</p></div>
+          <article class="panel card span-5" data-reveal style="--delay:100ms">
+            <h3>Agent to Foundry Worker migration</h3>
+            <p class="meta">Cloud connectivity · The Hertz Corporation</p>
+            <p class="desc">Led the move of data connections from agent-based to Foundry Worker setup, removing agent dependencies and making connections more resilient, with ingress policies, STS roles, auth tokens, APIs, and webhooks tailored to each source system.</p>
+            <div class="foot"><p class="tech"><b>Built with</b> Palantir Foundry, AWS STS, REST APIs, webhooks</p></div>
           </article>
         </div>
       </section>
@@ -473,7 +475,7 @@
                 <p class="where">via TCS · Chicago, IL</p>
                 <ul class="dots">
                   <li>Built direct cloud connections with AWS VPC Endpoint and PrivateLink for 10 data sources, saving 36+ hours of maintenance a year.</li>
-                  <li>Cut platform costs by $120K a year while making processing 60% faster.</li>
+                  <li>Cut total platform cost from $939K to $740K a month ($2.39M annualized) through successive FinOps campaigns.</li>
                   <li>Set up DEV and PROD environments for 15 use cases supporting 8,000+ users.</li>
                   <li>Lead 5 engineers across time zones through code reviews, documentation, and knowledge-sharing, cutting support escalations significantly.</li>
                   <li>Created the RAC Directory app in Palantir Foundry, now handling 10,000+ records for 25 people.</li>
@@ -511,7 +513,7 @@
         <dl class="dl-grid">
           <div data-reveal><dt>Explain it plainly</dt><dd>I can walk a non-technical PM through VPC endpoints. The best engineers explain their work without making eyes glaze over.</dd></div>
           <div data-reveal style="--delay:80ms"><dt>Mentor the team</dt><dd>Code reviews, documentation, and regular knowledge-sharing sessions to help engineers across time zones level up.</dd></div>
-          <div data-reveal><dt>Make it cheaper and faster</dt><dd>Platform work should pay for itself. Optimizing data movement saved $120K a year and made processing 60% faster.</dd></div>
+          <div data-reveal><dt>Make it cheaper and faster</dt><dd>Platform work should pay for itself. Two FinOps campaigns brought monthly platform cost from $939K to $740K, $2.39M a year.</dd></div>
           <div data-reveal style="--delay:80ms"><dt>Solve real problems</dt><dd>The best code solves real problems, like replacing a spreadsheet that never should have been a database.</dd></div>
         </dl>
       </section>
