@@ -1,1202 +1,789 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aditya Deshmukh - Data Engineering </title>
-    <meta name="description" content="Senior Data Engineer specializing in cloud-native data platforms, infrastructure optimization, and team leadership. Delivered $120K+ in cost savings at scale.">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EVBL8PX8WF"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-EVBL8PX8WF');
-    </script>
-
-    <style>
-        :root {
-            --coral: #E14658;
-            --navy: #22252C;
-            --mountain: #3F3250;
-            --scrub: #C0B3A0;
-            --accent: #E14658;
-            --dark: #22252C;
-            --dark-bg: #22252C;
-            --darker-bg: #1A1C21;
-            --gray: #C0B3A0;
-            --light-gray: #3F3250;
-            --white: #FFFFFF;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            color: var(--white);
-            line-height: 1.6;
-            overflow-x: hidden;
-            background: var(--dark-bg);
-        }
-
-        /* ===== Split layout: fixed landing panel (left) + scrolling content (right) ===== */
-        .layout {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        @media (min-width: 1024px) {
-            .layout {
-                display: grid;
-                grid-template-columns: minmax(340px, 42%) 1fr;
-                gap: 4rem;
-                padding: 0 3rem;
-            }
-        }
-
-        /* Left panel */
-        .sidebar {
-            position: relative;
-            padding: 4rem 0 3rem;
-        }
-
-        .sidebar::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(225, 70, 88, 0.05) 0%, rgba(225, 70, 88, 0.1) 100%);
-            border-radius: 0 0 24px 24px;
-            z-index: -1;
-        }
-
-        @media (min-width: 1024px) {
-            .sidebar {
-                position: sticky;
-                top: 0;
-                height: 100vh;
-                overflow-y: auto;
-                padding: 4rem 2.5rem 3rem;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                scrollbar-width: none;
-            }
-
-            .sidebar::-webkit-scrollbar {
-                display: none;
-            }
-
-            .sidebar::before {
-                border-radius: 0;
-            }
-        }
-
-        .profile-photo {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--coral);
-            box-shadow: 0 15px 40px rgba(225, 70, 88, 0.35);
-            margin-bottom: 1.5rem;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .profile-photo:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 50px rgba(225, 70, 88, 0.5);
-        }
-
-        .sidebar h1 {
-            font-size: 2.6rem;
-            font-weight: 700;
-            line-height: 1.15;
-            margin-bottom: 1rem;
-            color: var(--white);
-        }
-
-        .sidebar .highlight {
-            color: var(--coral);
-        }
-
-        .tagline {
-            font-size: 1.05rem;
-            color: #E14658;
-            margin-bottom: 2rem;
-            max-width: 440px;
-            line-height: 1.6;
-            font-family: 'Anonymous Pro', monospace;
-            min-height: 3.4em;
-        }
-
-        .typing-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.2em;
-            background-color: #4A90E2;
-            margin-left: 2px;
-            animation: blink 0.7s infinite;
-            vertical-align: middle;
-        }
-
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
-        }
-
-        /* Section nav (desktop only) */
-        .side-nav {
-            display: none;
-            margin-bottom: 2.25rem;
-        }
-
-        @media (min-width: 1024px) {
-            .side-nav {
-                display: block;
-            }
-        }
-
-        .side-nav ul {
-            list-style: none;
-        }
-
-        .side-nav a {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 0.4rem 0;
-            color: var(--gray);
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            transition: color 0.25s;
-        }
-
-        .side-nav a::before {
-            content: '';
-            display: block;
-            width: 2rem;
-            height: 1px;
-            background: currentColor;
-            transition: width 0.25s, background 0.25s;
-        }
-
-        .side-nav a:hover,
-        .side-nav a.active {
-            color: var(--white);
-        }
-
-        .side-nav a.active::before,
-        .side-nav a:hover::before {
-            width: 4rem;
-            background: var(--coral);
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.25rem;
-        }
-
-        .btn {
-            padding: 0.7rem 1.4rem;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: 'DM Sans', sans-serif;
-        }
-
-        .btn svg,
-        .side-links svg {
-            width: 18px;
-            height: 18px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .btn-primary {
-            background: var(--coral);
-            color: var(--white);
-            border: 2px solid var(--coral);
-        }
-
-        .btn-primary:hover {
-            background: transparent;
-            color: var(--coral);
-            border-color: var(--coral);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(225, 70, 88, 0.4);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--white);
-            border: 2px solid var(--white);
-        }
-
-        .btn-secondary:hover {
-            background: var(--white);
-            color: var(--dark-bg);
-            transform: translateY(-2px);
-        }
-
-        .side-links {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .side-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            color: var(--gray);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.25s;
-        }
-
-        .side-links a:hover {
-            color: var(--coral);
-        }
-
-        /* Short laptop screens: tighten the panel so it fits without scrolling */
-        @media (min-width: 1024px) and (max-height: 760px) {
-            .profile-photo { width: 96px; height: 96px; margin-bottom: 1rem; }
-            .sidebar h1 { font-size: 2.1rem; }
-            .tagline { margin-bottom: 1.25rem; }
-            .side-nav { margin-bottom: 1.5rem; }
-            .side-nav a { padding: 0.25rem 0; }
-        }
-
-        /* Right column */
-        .content {
-            padding: 1rem 0 0;
-            min-width: 0;
-        }
-
-        @media (min-width: 1024px) {
-            .content {
-                padding: 4rem 0 0;
-            }
-        }
-
-        /* Section Styles */
-        section {
-            padding: 2.5rem 0 3rem;
-            position: relative;
-            z-index: 1;
-            scroll-margin-top: 1.5rem;
-        }
-
-        .section-header {
-            margin-bottom: 1.75rem;
-        }
-
-        .section-header h2 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 0.5rem;
-        }
-
-        .section-header .subtitle {
-            font-size: 1rem;
-            color: var(--gray);
-        }
-
-        /* About Section */
-        .about-content p {
-            font-size: 1.02rem;
-            line-height: 1.75;
-            color: var(--gray);
-            margin-bottom: 1.25rem;
-        }
-
-        .about-content ul {
-            list-style: none;
-            margin: 1.25rem 0 1.5rem;
-        }
-
-        .about-content ul li {
-            padding-left: 2rem;
-            margin-bottom: 0.6rem;
-            position: relative;
-            font-size: 1rem;
-            color: var(--gray);
-        }
-
-        .about-content ul li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--coral);
-            font-weight: 700;
-        }
-
-        .about-content h3 {
-            font-size: 0.8rem;
-            font-family: 'JetBrains Mono', monospace;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--white);
-            margin: 2rem 0 0.9rem;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skills .skill-item {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--white);
-            padding: 0.35rem 0.9rem;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 500;
-            transition: all 0.3s;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .skills .skill-item:hover {
-            background: rgba(225, 70, 88, 0.15);
-            color: var(--coral);
-            border-color: rgba(225, 70, 88, 0.4);
-            transform: translateY(-2px);
-        }
-
-        /* Experience / Education cards */
-        .education-grid {
-            display: grid;
-            gap: 1.25rem;
-        }
-
-        .education-card {
-            background: linear-gradient(135deg, var(--coral) 0%, rgba(225, 70, 88, 0.85) 100%);
-            padding: 1.5rem 1.75rem;
-            border-radius: 12px;
-            border-left: 4px solid var(--white);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .education-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(225, 70, 88, 0.4);
-        }
-
-        .timeline {
-            position: relative;
-            padding-left: 42px;
-        }
-
-        /* Vertical timeline line */
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 14px;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(180deg, var(--coral) 0%, rgba(225, 70, 88, 0.3) 100%);
-        }
-
-        .timeline-item {
-            background: linear-gradient(135deg, var(--coral) 0%, rgba(225, 70, 88, 0.85) 100%);
-            padding: 1.75rem;
-            border-radius: 12px;
-            margin-bottom: 1.75rem;
-            border-left: 4px solid var(--white);
-            transition: transform 0.3s, box-shadow 0.3s;
-            position: relative;
-        }
-
-        /* Timeline icon circle */
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -44px;
-            top: 1.75rem;
-            width: 30px;
-            height: 30px;
-            background: var(--coral);
-            border: 3px solid var(--white);
-            border-radius: 50%;
-            box-shadow: 0 0 0 4px rgba(225, 70, 88, 0.3);
-            z-index: 2;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2' ry='2'%3E%3C/rect%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'%3E%3C/path%3E%3C/svg%3E");
-            background-size: 15px 15px;
-            background-repeat: no-repeat;
-            background-position: center;
-        }
-
-        .timeline-item:hover {
-            transform: translateX(6px);
-            box-shadow: 0 15px 35px rgba(225, 70, 88, 0.4);
-        }
-
-        .timeline-header {
-            margin-bottom: 1rem;
-        }
-
-        .timeline-header h3 {
-            font-size: 1.25rem;
-            color: var(--white);
-            margin-bottom: 0.35rem;
-        }
-
-        .timeline-meta {
-            display: flex;
-            gap: 0.4rem 1.25rem;
-            flex-wrap: wrap;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        .timeline-meta span {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .timeline-content ul {
-            list-style: none;
-            margin-bottom: 1rem;
-        }
-
-        .timeline-content li {
-            padding-left: 1.25rem;
-            margin-bottom: 0.6rem;
-            position: relative;
-            line-height: 1.6;
-            font-size: 0.95rem;
-            color: rgba(255, 255, 255, 0.95);
-        }
-
-        .timeline-content li::before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: var(--white);
-            font-weight: 700;
-        }
-
-        .timeline-content p {
-            color: rgba(255, 255, 255, 0.95);
-            font-size: 0.95rem;
-        }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .tech-tag,
-        .project-tag {
-            background: rgba(255, 255, 255, 0.2);
-            color: var(--white);
-            padding: 0.3rem 0.7rem;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 500;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-        }
-
-        .project-card {
-            background: linear-gradient(135deg, var(--coral) 0%, rgba(225, 70, 88, 0.85) 100%);
-            padding: 1.5rem;
-            border-radius: 12px;
-            border-left: 4px solid var(--white);
-            transition: transform 0.3s, box-shadow 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(225, 70, 88, 0.4);
-        }
-
-        .project-card h3 {
-            font-size: 1.15rem;
-            color: var(--white);
-            margin-bottom: 0.6rem;
-        }
-
-        .project-card h3 a {
-            color: var(--white);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .project-card h3 a:hover {
-            color: var(--navy);
-        }
-
-        .project-card p {
-            color: rgba(255, 255, 255, 0.95);
-            line-height: 1.6;
-            font-size: 0.92rem;
-            margin-bottom: 1rem;
-            flex: 1;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        /* Hobbies Section */
-        .hobbies-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 1rem;
-        }
-
-        .hobby-card {
-            background: var(--light-gray);
-            border-radius: 12px;
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: 2px solid transparent;
-            height: 140px;
-            perspective: 1000px;
-        }
-
-        .hobby-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.6s;
-            transform-style: preserve-3d;
-        }
-
-        .hobby-card:hover .hobby-card-inner {
-            transform: rotateY(180deg);
-        }
-
-        .hobby-card-front,
-        .hobby-card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-        }
-
-        .hobby-card-front {
-            background: linear-gradient(135deg, var(--light-gray) 0%, rgba(63, 50, 80, 0.9) 100%);
-        }
-
-        .hobby-card-back {
-            background: linear-gradient(135deg, var(--coral) 0%, rgba(225, 70, 88, 0.85) 100%);
-            transform: rotateY(180deg);
-        }
-
-        .hobby-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 35px rgba(225, 70, 88, 0.3);
-            border-color: var(--coral);
-        }
-
-        .hobby-icon {
-            font-size: 2.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .hobby-card h3 {
-            font-size: 1rem;
-            color: var(--white);
-        }
-
-        .hobby-card-back p {
-            font-size: 0.88rem;
-            color: var(--white);
-            line-height: 1.5;
-        }
-
-        /* Footer */
-        footer {
-            padding: 2rem 0 2.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        footer p {
-            color: var(--gray);
-            font-size: 0.85rem;
-            opacity: 0.5;
-            font-weight: 400;
-        }
-
-        /* Phones / tablets: the panel stacks on top and the page scrolls normally */
-        @media (max-width: 1023px) {
-            .sidebar {
-                text-align: center;
-                padding: 3rem 1.5rem 2.5rem;
-                margin: 0 -2rem;
-            }
-
-            .profile-photo {
-                margin-left: auto;
-                margin-right: auto;
-                display: block;
-            }
-
-            .tagline {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .cta-buttons,
-            .side-links {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .layout {
-                padding: 0 1rem;
-            }
-
-            .sidebar {
-                margin: 0 -1rem;
-            }
-
-            .sidebar h1 {
-                font-size: 2.1rem;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                justify-content: center;
-            }
-
-            .hobbies-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .timeline {
-                padding-left: 30px;
-            }
-
-            .timeline::before {
-                left: 8px;
-            }
-
-            .timeline-item {
-                padding: 1.4rem;
-            }
-
-            .timeline-item::before {
-                left: -33px;
-                width: 24px;
-                height: 24px;
-                background-size: 12px 12px;
-            }
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in {
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .delay-1 {
-            animation-delay: 0.2s;
-            opacity: 0;
-            animation-fill-mode: forwards;
-        }
-
-        .delay-2 {
-            animation-delay: 0.4s;
-            opacity: 0;
-            animation-fill-mode: forwards;
-        }
-
-        .delay-3 {
-            animation-delay: 0.6s;
-            opacity: 0;
-            animation-fill-mode: forwards;
-        }
-
-        /* Section Icon Animations */
-
-/* Glow Pulse - For Featured Projects & Beyond Work */
-.icon-glow-pulse {
-    display: inline-block;
-    animation: glow-pulse 2s infinite;
-}
-
-@keyframes glow-pulse {
-    0%, 100% {
-        filter: drop-shadow(0 0 5px rgba(74, 144, 226, 0.5));
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditya Deshmukh · Data Engineer</title>
+  <meta name="description" content="Data engineer in Chicago building cloud data pipelines and platforms on AWS, Databricks, and Palantir Foundry. $120K+ in annual platform savings, 60% faster processing.">
+  <meta name="theme-color" content="#1A1C21">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1C21'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23E14658'%3E$%3C/text%3E%3Crect x='19' y='9' width='6' height='14' fill='%23E14658'/%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EVBL8PX8WF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EVBL8PX8WF');
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    /* ---------- Palette: Aditya's existing site colors ---------- */
+    :root {
+      --void:   #1A1C21;               /* page background */
+      --core:   #22252C;               /* panels / cards */
+      --raised: #2B2E36;               /* pills, chips, nav (core lifted slightly) */
+      --mountain: #3F3250;             /* deep purple accent surface */
+      --ink:    #FFFFFF;               /* headings */
+      --text:   rgba(255,255,255,.80); /* body copy */
+      --dim:    #C0B3A0;               /* muted / secondary (scrub) */
+      --accent: #E14658;               /* coral */
+      --accent-ink: #1A1C21;           /* text on coral */
+      --blue:   #4A90E2;               /* links / host in prompt */
+
+      --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --ease: cubic-bezier(.32,.72,0,1);
     }
-    50% {
-        filter: drop-shadow(0 0 20px rgba(74, 144, 226, 1));
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--void); color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100dvh; background: var(--void); color: var(--text);
+      font-family: var(--font-sans); font-size: 1rem; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     }
-}
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    img, svg { display: block; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .mono { font-family: var(--font-mono); }
+    .accent { color: var(--accent); }
+    .dim { color: var(--dim); }
+    .ink { color: var(--ink); }
+    .blue { color: var(--blue); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Wiggle - For About Me */
-.icon-wiggle {
-    display: inline-block;
-    animation: wiggle 2.5s infinite;
-}
+    .skip { position: fixed; top: 1rem; left: 1rem; z-index: 60; transform: translateY(-200%);
+      background: var(--accent); color: var(--accent-ink); padding: .625rem 1.25rem; border-radius: 999px; font-size: .875rem; font-weight: 500; }
+    .skip:focus { transform: none; }
 
-@keyframes wiggle {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(-5deg); }
-    75% { transform: rotate(5deg); }
-}
+    .grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .04;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
 
-/* Bounce - For Experience & Education */
-.icon-bounce {
-    display: inline-block;
-    animation: bounce 2s infinite;
-}
+    /* ---------- Header pill ---------- */
+    .site-header { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; justify-content: center; padding: 1.25rem 1rem 0; pointer-events: none; }
+    .nav-pill { pointer-events: auto; display: flex; align-items: center; gap: .25rem; max-width: 100%;
+      padding: .375rem; border-radius: 999px; background: rgba(43,46,54,.8); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+    .nav-link { display: flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px;
+      font-size: .875rem; color: var(--dim); white-space: nowrap; transition: background .3s var(--ease), color .3s var(--ease); }
+    .nav-link:hover, .nav-link[aria-expanded="true"] { background: rgba(255,255,255,.05); color: var(--ink); }
+    .nav-link.is-current { background: rgba(255,255,255,.1); color: var(--ink); }
+    .wordmark { font-family: var(--font-mono); color: var(--ink); }
+    .cursor { display: inline-block; width: .55em; height: 1.1em; margin-left: .3em; vertical-align: -.2em; background: var(--accent); animation: blink 1.06s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .kbd-btn { gap: .375rem; padding: 0 .75rem; font-family: var(--font-mono); font-size: .75rem; }
+    .desktop-only { display: none; }
+    .menu-btn { position: relative; width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: 999px; color: var(--ink); transition: transform .2s; }
+    .menu-btn:active { transform: scale(.94); }
+    .menu-line { position: absolute; top: 50%; left: 50%; width: 1.125rem; height: 1.5px; border-radius: 999px; background: currentColor; transition: transform .5s var(--ease); }
+    .menu-line.top { transform: translate(-50%, calc(-50% - 3.5px)); }
+    .menu-line.bottom { transform: translate(-50%, calc(-50% + 3.5px)); }
+    @media (min-width: 768px) { .desktop-only { display: block; } .nav-link.desktop-only { display: flex; } .menu-btn { display: none; } }
+    @media (max-width: 639px) { .kbd-hint { display: none; } }
 
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-15px); }
-    60% { transform: translateY(-7px); }
-}
+    /* ---------- Email popover ---------- */
+    .menu-wrap { position: relative; }
+    .popover { position: absolute; top: calc(100% + .5rem); left: 0; z-index: 50; min-width: 15rem; padding: .375rem;
+      border-radius: 1rem; background: var(--raised); box-shadow: 0 20px 50px rgba(0,0,0,.45);
+      opacity: 0; transform: translateY(-4px) scale(.98); pointer-events: none; transition: opacity .2s var(--ease), transform .2s var(--ease); }
+    .popover.open { opacity: 1; transform: none; pointer-events: auto; }
+    .popover-label { padding: .5rem .75rem .375rem; font-family: var(--font-mono); font-size: .75rem; color: var(--dim); }
+    .popover-item { display: flex; width: 100%; padding: .625rem .75rem; border-radius: .625rem; font-size: .875rem; color: var(--ink); text-align: left; }
+    .popover-item:hover, .popover-item:focus-visible { background: rgba(255,255,255,.07); outline: none; }
 
-    </style>
+    /* ---------- Mobile drawer ---------- */
+    .drawer { position: fixed; inset: 0; z-index: 55; background: var(--void); padding: 6rem 1.5rem 2rem;
+      opacity: 0; transform: translateY(-1rem); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease); }
+    .drawer.open { opacity: 1; transform: none; pointer-events: auto; }
+    .drawer a.big { display: block; padding: .5rem 0; font-size: 3rem; font-weight: 600; letter-spacing: -.04em; color: var(--dim);
+      opacity: 0; transform: translateY(.75rem); transition: color .2s, opacity .5s var(--ease), transform .5s var(--ease); transition-delay: var(--d, 0ms); }
+    .drawer.open a.big { opacity: 1; transform: none; }
+    .drawer a.big:hover { color: var(--ink); }
+    .drawer-close { position: fixed; top: 1.25rem; right: 1.25rem; width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--raised); color: var(--ink); }
+
+    /* ---------- Command palette ---------- */
+    .palette { margin: 0; padding: .75rem; border: 0; border-radius: 1.5rem; background: var(--core); color: var(--ink);
+      width: min(34rem, calc(100vw - 2rem)); position: fixed; top: min(14vh, 7.5rem); left: 50%; transform: translateX(-50%); max-height: 70vh; }
+    .palette::backdrop { background: rgba(10,10,12,.6); backdrop-filter: blur(4px); }
+    .palette[open] { animation: pop .2s var(--ease); }
+    @keyframes pop { from { opacity: 0; transform: translateX(-50%) translateY(-.5rem) scale(.97); } }
+    .palette-input-row { display: flex; align-items: center; gap: .75rem; padding: .5rem .75rem .75rem; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .palette-input-row input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--ink); font: inherit; font-size: 1rem; }
+    .palette-input-row input::placeholder { color: var(--dim); opacity: .7; }
+    .esc { font-family: var(--font-mono); font-size: .75rem; color: var(--dim); background: var(--raised); padding: .25rem .5rem; border-radius: .5rem; }
+    .palette-list { overflow-y: auto; max-height: calc(70vh - 5rem); padding-top: .5rem; }
+    .palette-group { padding: .75rem .75rem .375rem; font-size: .75rem; color: var(--dim); font-family: var(--font-mono); }
+    .palette-item { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: .625rem .75rem; border-radius: .75rem; font-size: .9375rem; text-align: left; }
+    .palette-item[aria-selected="true"] { background: rgba(255,255,255,.07); }
+    .palette-meta { color: var(--dim); font-size: .8125rem; white-space: nowrap; }
+    .palette-empty { padding: 1.5rem .75rem; color: var(--dim); font-size: .875rem; }
+
+    /* ---------- Layout ---------- */
+    .page { position: relative; z-index: 10; width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+    @media (min-width: 640px) { .page { padding: 0 2rem; } }
+    main { padding-top: 6rem; }
+    @media (min-width: 640px) { main { padding-top: 7rem; } }
+    section { scroll-margin-top: 6rem; padding: 4rem 0; }
+    @media (min-width: 640px) { section { padding: 6rem 0; } }
+    .grid12 { display: grid; gap: 2rem; }
+    @media (min-width: 1024px) { .grid12 { grid-template-columns: repeat(12, minmax(0,1fr)); } }
+
+    /* ---------- Type ---------- */
+    h1, h2, h3 { color: var(--ink); font-weight: 600; }
+    .hero-name { font-size: clamp(3.25rem, 10vw, 8.25rem); line-height: .88; letter-spacing: -.05em; }
+    .h2 { font-size: 2.25rem; line-height: 1.02; letter-spacing: -.035em; }
+    @media (min-width: 640px) { .h2 { font-size: 3rem; } }
+    @media (min-width: 1024px) { .h2.xl { font-size: 3.75rem; } }
+    .lede { max-width: 42ch; font-size: 1.5rem; line-height: 1.375; color: var(--ink); margin-bottom: 1rem; }
+    .body-lg { max-width: 60ch; font-size: 1.125rem; line-height: 1.625; color: var(--dim); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 2rem 0 4rem; }
+    @media (min-width: 640px) { .hero { padding: 3rem 0 5rem; } }
+    .hero .grid12 { margin-top: 2rem; }
+    @media (min-width: 1024px) { .hero .grid12 { margin-top: 2.5rem; align-items: end; } .hero-copy { grid-column: span 7; } .hero-actions { grid-column: span 5; justify-content: flex-end; } }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .status { display: inline-flex; align-items: center; gap: .625rem; margin-bottom: 1.75rem; padding: .375rem .875rem .375rem .625rem;
+      border-radius: 999px; background: var(--core); font-family: var(--font-mono); font-size: .8125rem; color: var(--dim); }
+    .status-dot { position: relative; width: .5rem; height: .5rem; border-radius: 999px; background: var(--accent); }
+    .status-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); animation: ping 2s var(--ease) infinite; }
+    @keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+
+    /* ---------- Buttons ---------- */
+    .btn { display: inline-flex; align-items: center; gap: 1rem; min-height: 3rem; padding: .375rem .375rem .375rem 1.5rem;
+      border-radius: 999px; font-size: 1rem; font-weight: 500; transition: background .3s var(--ease), color .3s var(--ease), transform .15s; }
+    .btn:active { transform: scale(.98); }
+    .btn .orb { display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0; border-radius: 999px; transition: transform .5s var(--ease); }
+    .btn:hover .orb { transform: translateX(2px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--ink); }
+    .btn-primary .orb { background: rgba(26,28,33,.12); }
+    .btn-secondary { background: var(--raised); color: var(--ink); }
+    .btn-secondary:hover { background: #353844; }
+    .btn-secondary .orb { background: rgba(255,255,255,.07); }
+    .btn.sm { min-height: 2.75rem; gap: .75rem; padding-left: 1.25rem; font-size: .875rem; }
+    .btn.sm .orb { width: 2rem; height: 2rem; }
+
+    /* ---------- Section heading ---------- */
+    .sec-head { display: grid; gap: 1.5rem; margin-bottom: 2.5rem; }
+    .sec-head p { margin-top: 1.25rem; }
+    @media (min-width: 1024px) { .sec-head { grid-template-columns: repeat(12, minmax(0,1fr)); align-items: end; margin-bottom: 3rem; }
+      .sec-head > :first-child { grid-column: span 8; } .sec-head > .sec-action { grid-column: span 4; display: flex; justify-content: flex-end; } }
+
+    /* ---------- Panels / bento ---------- */
+    .panel { background: var(--core); border-radius: 1.5rem; }
+    .bento { display: grid; gap: 1rem; }
+    @media (min-width: 1024px) { .bento { grid-template-columns: repeat(12, minmax(0,1fr)); gap: 1.25rem; } }
+    .card { display: flex; flex-direction: column; padding: 1.75rem; }
+    @media (min-width: 640px) { .card { padding: 2rem; } .card.lead { padding: 2.5rem; } }
+    @media (min-width: 1024px) {
+      .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-7 { grid-column: span 7; }
+      .span-6 { grid-column: span 6; } .card.lead { grid-column: span 8; grid-row: span 2; }
+    }
+    .card h3 { font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: .5rem; }
+    .card.lead h3 { font-size: 1.875rem; letter-spacing: -.03em; }
+    @media (min-width: 640px) { .card.lead h3 { font-size: 2.25rem; } }
+    .card .meta { font-size: .875rem; color: var(--dim); margin-bottom: 1rem; }
+    .card.lead .meta { margin-bottom: 1.5rem; }
+    .card .desc { font-size: 1rem; line-height: 1.625; color: var(--text); margin-bottom: 2rem; }
+    .card.lead .desc { max-width: 60ch; font-size: 1.125rem; }
+    .card .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+    .card.lead .foot { padding-top: 2.5rem; }
+    .stat { font-family: var(--font-mono); font-size: 2.25rem; font-weight: 700; letter-spacing: -.03em; color: var(--accent); line-height: 1; margin-bottom: 1rem; }
+
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 2rem; }
+    .chip { display: inline-flex; padding: .375rem .875rem; border-radius: 999px; background: var(--raised); font-size: .875rem; color: var(--text); }
+    .flow .arrow { color: var(--dim); }
+
+    .dots { max-width: 65ch; display: grid; gap: .75rem; }
+    .dots li { position: relative; padding-left: 1.25rem; line-height: 1.625; color: var(--text); }
+    .dots li::before { content: ""; position: absolute; top: .65rem; left: 0; width: .375rem; height: .375rem; border-radius: 999px; background: var(--accent); }
+
+    .tech { max-width: 28rem; font-size: .875rem; line-height: 1.625; color: var(--dim); }
+    .tech b { font-weight: 400; color: var(--text); }
+
+    /* ---------- Experience ---------- */
+    @media (min-width: 1024px) { .exp { gap: 4rem; } .exp-left { grid-column: span 4; } .exp-right { grid-column: span 8; } }
+    .exp { gap: 3rem; }
+    .terminal { margin-top: 2.5rem; padding: 1.5rem; font-family: var(--font-mono); font-size: .875rem; }
+    .terminal .cmd { margin-bottom: 1.25rem; color: var(--dim); }
+    .terminal dl { display: grid; gap: 1rem; }
+    .terminal dt { color: var(--accent); margin-bottom: .25rem; }
+    .terminal dd { color: var(--ink); line-height: 1.625; }
+    .timeline-item { display: grid; gap: .5rem; padding: 1.5rem 0; border-radius: 1.5rem; transition: background .3s var(--ease); }
+    @media (min-width: 640px) { .timeline-item { grid-template-columns: 9rem minmax(0,1fr); gap: 2rem; padding: 1.5rem 1.75rem; } .timeline-item:hover { background: var(--core); } }
+    .timeline-item time { padding-top: .25rem; font-size: .875rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .timeline-item h3 { font-size: 1.5rem; letter-spacing: -.02em; }
+    .timeline-item .role { margin: .25rem 0 .75rem; font-weight: 500; color: var(--accent); }
+    .timeline-item .where { font-size: .875rem; color: var(--dim); margin: -.5rem 0 .75rem; }
+    .timeline-item .dots { margin-top: .25rem; }
+    .timeline-item .dots li { font-size: 1rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+    .chips .chip { font-size: .8125rem; padding: .25rem .75rem; }
+
+    /* ---------- Definition grid (How I work / Education) ---------- */
+    .dl-grid { display: grid; gap: 2.5rem 4rem; }
+    @media (min-width: 1024px) { .dl-grid { grid-template-columns: 1fr 1fr; } }
+    .dl-grid dt { margin-bottom: .75rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+    .dl-grid dd { max-width: 52ch; font-size: 1.125rem; line-height: 1.625; color: var(--dim); }
+    .dl-grid .sub { display: block; margin-bottom: .5rem; font-family: var(--font-mono); font-size: .8125rem; color: var(--accent); }
+
+    /* ---------- Side projects ---------- */
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .5rem; }
+    .badge { display: inline-flex; align-items: center; gap: .375rem; padding: .25rem .625rem; border-radius: 999px; background: var(--raised);
+      font-family: var(--font-mono); font-size: .75rem; color: var(--dim); white-space: nowrap; }
+    .badge .lang { width: .5rem; height: .5rem; border-radius: 999px; background: var(--blue); }
+    .ext { display: inline-flex; align-items: center; gap: .25rem; font-size: .875rem; color: var(--ink); border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 1px; transition: color .2s, border-color .2s; }
+    .ext:hover { color: var(--accent); border-color: var(--accent); }
+    .links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+    .toolkit { margin-top: 3rem; padding: 1.75rem; }
+    @media (min-width: 640px) { .toolkit { padding: 2rem 2.5rem; } }
+    .toolkit .cmd { font-family: var(--font-mono); font-size: .875rem; color: var(--dim); margin-bottom: 1.25rem; }
+    .toolkit .chips { margin-top: 0; }
+    .toolkit .chip { font-family: var(--font-mono); font-size: .8125rem; }
+
+    /* ---------- Beyond work ---------- */
+    .hobbies { display: grid; gap: 1rem; }
+    @media (min-width: 640px) { .hobbies { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .hobbies { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+    .hobby { padding: 1.5rem 1.75rem; transition: background .3s var(--ease); }
+    .hobby:hover { background: var(--raised); }
+    .hobby .tag { font-family: var(--font-mono); font-size: .75rem; color: var(--accent); margin-bottom: .75rem; }
+    .hobby h3 { font-size: 1.25rem; letter-spacing: -.02em; margin-bottom: .375rem; }
+    .hobby p { color: var(--dim); line-height: 1.625; }
+
+    /* ---------- Contact ---------- */
+    .contact { padding: 2rem 1.75rem; }
+    @media (min-width: 640px) { .contact { padding: 3.5rem; } }
+    .contact .h2 { max-width: 16ch; }
+    .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 2rem 0 2.5rem; }
+    .email-addr { font-family: var(--font-mono); font-size: clamp(1rem, 3vw, 1.5rem); color: var(--ink); word-break: break-all; }
+    .copy-btn { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.25rem; padding: 0 .875rem; border-radius: 999px; background: var(--raised);
+      font-family: var(--font-mono); font-size: .75rem; color: var(--dim); transition: color .2s, background .2s; }
+    .copy-btn:hover { color: var(--ink); background: #353844; }
+    .copy-btn.copied { color: var(--accent); }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    footer { position: relative; z-index: 10; max-width: 72rem; margin: 0 auto; padding: 2.5rem 1rem 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .875rem; color: var(--dim); }
+    @media (min-width: 640px) { footer { padding: 2.5rem 2rem 3rem; } }
+    footer .links a:hover { color: var(--ink); }
+
+    /* ---------- Toast ---------- */
+    .toast { position: fixed; bottom: 1.5rem; left: 50%; z-index: 70; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none;
+      padding: .625rem 1rem; border-radius: 999px; background: var(--raised); color: var(--ink); font-family: var(--font-mono); font-size: .8125rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,.4); transition: opacity .25s var(--ease), transform .25s var(--ease); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- Reveal on scroll ---------- */
+    html.js [data-reveal] { opacity: 0; transform: translateY(2.5rem); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--delay, 0s); }
+    html.js [data-reveal].visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+      .cursor, .status-dot::after { animation: none; }
+    }
+  </style>
 </head>
 <body>
-    <div class="layout">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-        <!-- Left: landing panel (stays put while the right side scrolls) -->
-        <aside class="sidebar">
-            <img src="IMG_0386.jpg" alt="Aditya Deshmukh" class="profile-photo fade-in">
-            <h1 class="fade-in delay-1">
-                Hi there, &#128075; <span class="highlight">I'm Aditya!</span>
-            </h1>
-            <p class="tagline fade-in delay-2">
-                <span id="typingText"></span><span class="typing-cursor"></span>
-            </p>
+  <!-- ================= Header ================= -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary">
+      <a href="#top" class="nav-link wordmark" aria-label="Aditya Deshmukh, home">
+        <span class="accent">aditya</span><span class="dim">@</span><span class="blue">pipeline</span><span class="dim">:</span>~<span class="dim">$</span><span class="cursor" aria-hidden="true"></span>
+      </a>
+      <a href="#work" class="nav-link desktop-only">Work</a>
+      <a href="#experience" class="nav-link desktop-only">Experience</a>
+      <a href="#projects" class="nav-link desktop-only">Projects</a>
+      <div class="menu-wrap desktop-only">
+        <button type="button" class="nav-link" data-email-menu aria-haspopup="menu" aria-expanded="false">Contact</button>
+      </div>
+      <button type="button" class="nav-link kbd-btn" data-open-palette aria-label="Open command palette">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        <span class="kbd-hint" data-kbd>⌘K</span>
+      </button>
+      <button type="button" class="menu-btn" data-open-drawer aria-label="Open menu">
+        <span class="menu-line top" aria-hidden="true"></span>
+        <span class="menu-line bottom" aria-hidden="true"></span>
+      </button>
+    </nav>
+  </header>
 
-            <nav class="side-nav fade-in delay-2" aria-label="Sections">
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Career</a></li>
-                    <li><a href="#education">Academics</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#hobbies">Hobbies</a></li>
-                </ul>
-            </nav>
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <span class="sr-only">Navigation</span>
+    <a class="big" href="#work" style="--d:100ms">Work</a>
+    <a class="big" href="#experience" style="--d:150ms">Experience</a>
+    <a class="big" href="#projects" style="--d:200ms">Projects</a>
+    <a class="big" href="#contact" style="--d:250ms">Contact</a>
+    <p class="mono dim" style="margin-top:1.5rem;font-size:.875rem">aditya.deshmukh.cd@gmail.com</p>
+    <button type="button" class="drawer-close" data-close-drawer aria-label="Close navigation">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+    </button>
+  </div>
 
-            <div class="cta-buttons fade-in delay-3">
-                <a href="https://www.linkedin.com/in/aditya-deshmukh-cd99/" target="_blank" class="btn btn-primary">
-                    <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    Let's Connect on LinkedIn
-                </a>
-                <a href="mailto:aditya.deshmukh.cd@gmail.com" class="btn btn-secondary">
-                    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    Get in Touch
-                </a>
-            </div>
-
-            <div class="side-links fade-in delay-3">
-                <a href="https://github.com/adityacd" target="_blank">
-                    <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    GitHub
-                </a>
-                <a href="Aditya_Deshmukh_Resume.pdf" download>
-                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Download Resume
-                </a>
-            </div>
-        </aside>
-
-        <!-- Right: scrolling content -->
-        <main class="content">
-
-            <!-- About Section -->
-            <section id="about" class="about">
-                <div class="section-header">
-                    <h2><span class="icon-wiggle">🧑🏻‍💻</span> About Me</h2>
-                </div>
-                <div class="about-content">
-                    <p>
-                        I'm Aditya, a data engineer who gets genuinely excited about turning messy data into systems that actually work. Based in Chicago, I spend my days building pipelines, optimizing platforms, and occasionally wondering why someone thought Excel was a good database.
-                    </p>
-                    <p>
-                        I'm the person who can explain VPC endpoints to your non-technical PM, debug a Spark job at 2 AM (hopefully not often), and still find time to mentor junior engineers. My superpower? Making complex data infrastructure feel less scary and more like solving a really satisfying puzzle.
-                    </p>
-                    <p>
-                        I believe the best code is the code that solves real problems, and the best engineers are the ones who can explain their work without making people's eyes glaze over. Also, I'm pretty sure 90% of data engineering is just moving data from one place to another and making sure it doesn't break along the way. (The other 10% is figuring out why it broke anyway.)
-                    </p>
-                    <p>
-                        When I'm not deep in AWS console or writing Python, you'll find me:
-                    </p>
-                    <ul>
-                        <li>On a soccer pitch somewhere in Chicago, at weekday pick-up or Sunday League games</li>
-                        <li>At the gym, or slowly turning myself into a real runner, one mile at a time</li>
-                        <li>Out on a trail hunting for a good view, or at the go-kart track chasing the perfect apex</li>
-                        <li>Unwinding in an open-world game, where the only pipeline I have to worry about is a quest log</li>
-                    </ul>
-                    <p>
-                        <strong>Currently open to senior data engineering roles</strong> where I can build cool stuff, mentor teams, and maybe save some money along the way. If you're working on interesting data challenges and need someone who actually enjoys untangling technical debt, let's chat!
-                    </p>
-
-                    <h3>Toolkit</h3>
-                    <div class="skills">
-                        <span class="skill-item">Palantir Foundry</span>
-                        <span class="skill-item">Databricks</span>
-                        <span class="skill-item">Apache Spark</span>
-                        <span class="skill-item">Apache Airflow</span>
-                        <span class="skill-item">Snowflake</span>
-                        <span class="skill-item">AWS</span>
-                        <span class="skill-item">Microsoft Azure</span>
-                        <span class="skill-item">Python</span>
-                        <span class="skill-item">SQL</span>
-                        <span class="skill-item">PySpark</span>
-                        <span class="skill-item">PostgreSQL</span>
-                        <span class="skill-item">ETL/ELT Design</span>
-                        <span class="skill-item">Data Modeling</span>
-                        <span class="skill-item">Performance Optimization</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Experience Section -->
-            <section id="experience" class="experience">
-                <div class="section-header">
-                    <h2><span class="icon-bounce">🚀</span> Experience</h2>
-                </div>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-header">
-                            <h3>Data Engineer II</h3>
-                            <div class="timeline-meta">
-                                <span>📍 The Hertz Corporation (TCS), Chicago, IL</span>
-                                <span>📅 2023 - Present</span>
-                            </div>
-                        </div>
-                        <div class="timeline-content">
-                            <ul>
-                                <li>Built direct cloud connections using AWS VPC Endpoint and PrivateLink for 10 different data sources (Databricks, S3, Kinesis, you name it), which meant our team no longer had to babysit agent-based connections that broke all the time—saving 36+ hours of maintenance headaches every year</li>
-                                <li>Slashed our platform costs by $120K annually by optimizing how we moved and processed data, and as a bonus, everything runs 60% faster now</li>
-                                <li>Set up proper DEV and PROD environments for 15 different use cases supporting 8,000+ users—before this, people were basically testing in production.</li>
-                                <li>Lead a team of 5 engineers spread across different time zones, helping them level up through code reviews, documentation, and regular knowledge-sharing sessions—cut down our support escalations significantly</li>
-                                <li>Created the RAC Directory app using Palantir Foundry to replace a nightmare Excel spreadsheet process for 25 people—now it handles 10,000+ records automatically and actually works</li>
-                            </ul>
-                            <div class="tech-stack">
-                                <span class="tech-tag">Palantir Foundry</span>
-                                <span class="tech-tag">AWS</span>
-                                <span class="tech-tag">Databricks</span>
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">Spark</span>
-                                <span class="tech-tag">Airflow</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-header">
-                            <h3>Data Engineer</h3>
-                            <div class="timeline-meta">
-                                <span>📍 FCA Stellantis (TCS), Michigan</span>
-                                <span>📅 2021 - 2023</span>
-                            </div>
-                        </div>
-                        <div class="timeline-content">
-                            <ul>
-                                <li>Built end-to-end data pipelines with AWS and Databricks that power real-time dashboards for 2,000+ people across the company—basically turned raw vehicle data into insights that actually help people make decisions</li>
-                                <li>Created interactive dashboards using Palantir Foundry that made it way easier for teams to explore data on their own, cutting down decision-making time by 80% (no more waiting days for reports!)</li>
-                                <li>Dove into our data lineage to figure out why some datasets were so slow, then optimized them—improved downstream performance by 30% just by cleaning up the mess</li>
-                                <li>Wrote a bunch of SQL solutions with window functions and complex queries to pull together business reports that actually answered the questions people were asking</li>
-                            </ul>
-                            <div class="tech-stack">
-                                <span class="tech-tag">AWS S3</span>
-                                <span class="tech-tag">Redshift</span>
-                                <span class="tech-tag">Databricks</span>
-                                <span class="tech-tag">Apache Hive</span>
-                                <span class="tech-tag">SQL</span>
-                                <span class="tech-tag">Python</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Education Section -->
-            <section id="education" class="education">
-                <div class="section-header">
-                    <h2><span class="icon-bounce">🎓</span> Education</h2>
-                </div>
-                <div class="education-grid">
-                    <div class="education-card">
-                        <div class="timeline-header">
-                            <h3>Master of Science in Information Systems (Data Science)</h3>
-                            <div class="timeline-meta">
-                                <span>📍 New Jersey Institute of Technology (NJIT), Newark, NJ</span>
-                                <span>📅 2019 - 2021</span>
-                            </div>
-                        </div>
-                        <div class="timeline-content">
-                            <p>Specialized in Data Science, Machine Learning, and Advanced Analytics. Focused on building scalable data systems and predictive modeling.</p>
-                        </div>
-                    </div>
-
-                    <div class="education-card">
-                        <div class="timeline-header">
-                            <h3>Bachelor of Technology in Electronics Engineering</h3>
-                            <div class="timeline-meta">
-                                <span>📍 Veermata Jijabai Technological Institute (VJTI), Mumbai, India</span>
-                                <span>📅 2015 - 2019</span>
-                            </div>
-                        </div>
-                        <div class="timeline-content">
-                            <p>Strong foundation in electronics, signal processing, and embedded systems. Developed problem-solving and analytical skills essential for data engineering.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Projects Section -->
-            <section id="projects" class="projects">
-                <div class="section-header">
-                    <h2><span class="icon-glow-pulse">💡</span> Featured Projects</h2>
-                </div>
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <h3><a href="#" target="_blank">Cloud Infrastructure Modernization</a></h3>
-                        <p>Led initiative to migrate 10 critical data sources from agent-based connections to direct VPC Endpoint/PrivateLink architecture, pioneering implementation for Databricks and Filenet integration with zero downtime.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">AWS VPC</span>
-                            <span class="project-tag">PrivateLink</span>
-                            <span class="project-tag">Databricks</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <h3><a href="#" target="_blank">Real-time Analytics Dashboard</a></h3>
-                        <p>Built scalable real-time analytics platform processing 70GB+ daily data, serving 10K+ active users with sub-second query performance across batch and streaming pipelines.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Spark</span>
-                            <span class="project-tag">Kinesis</span>
-                            <span class="project-tag">AWS</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <h3><a href="https://github.com/adityacd/HireTheFire" target="_blank">HireTheFire AI</a></h3>
-                        <p>Personal job search dashboard that scrapes LinkedIn, Indeed, and Glassdoor listings, tracks every application, and uses Claude AI to score each role against my resume with a 0–100% match and reasoning.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">FastAPI</span>
-                            <span class="project-tag">React</span>
-                            <span class="project-tag">Claude API</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <h3><a href="https://github.com/adityacd/RigSage-AI" target="_blank">RigSage AI</a></h3>
-                        <p>Windows system-tray app streaming live CPU, GPU, and RAM stats to a dark-themed dashboard over a secure IPC bridge. Currently building AI-powered game settings recommendations and per-game profiles.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Electron</span>
-                            <span class="project-tag">React</span>
-                            <span class="project-tag">TypeScript</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Hobbies Section -->
-            <section id="hobbies" class="hobbies">
-                <div class="section-header">
-                    <h2><span class="icon-wiggle">⚡</span> Beyond Work</h2>
-                    <p class="subtitle">When I'm not architecting data platforms, you'll find me...</p>
-                </div>
-                <div class="hobbies-grid">
-                    <div class="hobby-card">
-                        <div class="hobby-card-inner">
-                            <div class="hobby-card-front">
-                                <div class="hobby-icon">⚽</div>
-                                <h3>Playing Soccer</h3>
-                            </div>
-                            <div class="hobby-card-back">
-                                <p>Weekday pick-up games and Sunday League. Equally loves watching too!</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hobby-card">
-                        <div class="hobby-card-inner">
-                            <div class="hobby-card-front">
-                                <div class="hobby-icon">🎮</div>
-                                <h3>Gaming</h3>
-                            </div>
-                            <div class="hobby-card-back">
-                                <p>Love to unwind in the open-world and grind my way up.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hobby-card">
-                        <div class="hobby-card-inner">
-                            <div class="hobby-card-front">
-                                <div class="hobby-icon">💪</div>
-                                <h3>Hitting the Gym</h3>
-                            </div>
-                            <div class="hobby-card-back">
-                                <p>Yes, its equally important!</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hobby-card">
-                        <div class="hobby-card-inner">
-                            <div class="hobby-card-front">
-                                <div class="hobby-icon">🏃</div>
-                                <h3>Running</h3>
-                            </div>
-                            <div class="hobby-card-back">
-                                <p>Still a Beginner runner</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hobby-card">
-                        <div class="hobby-card-inner">
-                            <div class="hobby-card-front">
-                                <div class="hobby-icon">🥾</div>
-                                <h3>Hiking in the outdoor</h3>
-                            </div>
-                            <div class="hobby-card-back">
-                                <p>Wilderness hiking & catching breathtaking views? I'm all in!</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hobby-card">
-                        <div class="hobby-card-inner">
-                            <div class="hobby-card-front">
-                                <div class="hobby-icon">🏎️</div>
-                                <h3>Go-Karting</h3>
-                            </div>
-                            <div class="hobby-card-back">
-                                <p>Apexing the corners is the real skill</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer>
-                <p>&copy; 2026 Aditya Deshmukh. All rights reserved. Built with ❤️</p>
-            </footer>
-        </main>
+  <!-- Command palette -->
+  <dialog class="palette" id="palette" aria-label="Command palette">
+    <div class="palette-input-row">
+      <span class="mono accent" aria-hidden="true">$</span>
+      <input type="text" id="palette-input" placeholder="Jump to a section, project, or action..." autocomplete="off" aria-label="Search sections, projects, and actions">
+      <button type="button" class="esc" data-close-palette aria-label="Close command palette">Esc</button>
     </div>
+    <div class="palette-list" id="palette-list" role="listbox"></div>
+  </dialog>
 
-    <script>
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        // Highlight the section currently in view in the left-side nav
-        const navLinks = document.querySelectorAll('.side-nav a');
-        const sections = document.querySelectorAll('main section[id]');
-        function updateActiveNav() {
-            let currentId = sections[0].id;
-            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-            sections.forEach(section => {
-                if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) currentId = section.id;
-            });
-            if (atBottom) currentId = sections[sections.length - 1].id;
-            navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + currentId));
-        }
-        window.addEventListener('scroll', updateActiveNav, { passive: true });
-        window.addEventListener('resize', updateActiveNav);
-        updateActiveNav();
+  <div class="page" id="top">
+    <main id="main">
 
-    // Typing animation for hero tagline
-    const taglineText = "A passionate Data Engineer who loves architecting scalable data platforms that drive business impact.";
-    let charIndex = 0;
-    const typingSpeed = 50; // milliseconds per character
+      <!-- ================= Hero ================= -->
+      <section class="hero" aria-labelledby="intro">
+        <div data-reveal>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to senior data engineering roles</p>
+          <h1 id="intro" class="hero-name">Aditya<br>Deshmukh</h1>
+        </div>
+        <div class="grid12">
+          <div class="hero-copy" data-reveal style="--delay:80ms">
+            <p class="lede">Data Engineer II at The Hertz Corporation. I build cloud data pipelines and platforms, then make them cheaper, faster, and a lot less scary.</p>
+            <p class="body-lg">Five years across AWS, Databricks, and Palantir Foundry, in car rental and automotive. Based in Chicago. I lead a distributed team of five and enjoy untangling technical debt more than I probably should.</p>
+          </div>
+          <div class="hero-actions" data-reveal style="--delay:160ms">
+            <a href="#work" class="btn btn-primary">
+              <span>See the work</span>
+              <span class="orb" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+            </a>
+            <div class="menu-wrap">
+              <button type="button" class="btn btn-secondary" data-email-menu aria-haspopup="menu" aria-expanded="false">
+                <span>Email me</span>
+                <span class="orb" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    function typeTagline() {
-        const typingElement = document.getElementById('typingText');
+      <!-- ================= Work ================= -->
+      <section id="work" aria-labelledby="work-title">
+        <div class="sec-head" data-reveal>
+          <div>
+            <h2 id="work-title" class="h2 xl">Systems I've built</h2>
+            <p class="body-lg">Production data infrastructure for enterprise teams, from network plumbing to the dashboards people actually open. Most were team efforts; each card describes my part.</p>
+          </div>
+          <div class="sec-action">
+            <a href="Aditya_Deshmukh_Resume.pdf" class="btn btn-secondary sm" target="_blank" rel="noopener">
+              <span>Download resume</span>
+              <span class="orb" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v9M4 8l4 4 4-4"/></svg></span>
+            </a>
+          </div>
+        </div>
 
-        if (charIndex < taglineText.length) {
-            typingElement.textContent += taglineText.charAt(charIndex);
-            charIndex++;
-            setTimeout(typeTagline, typingSpeed);
-        }
-        // Cursor continues blinking after typing is complete
+        <div class="bento">
+          <article class="panel card lead" data-reveal>
+            <h3>Cloud infrastructure modernization</h3>
+            <p class="meta">Cloud networking · The Hertz Corporation</p>
+            <p class="desc">Moved 10 critical data sources off fragile agent-based connections onto direct AWS VPC Endpoint and PrivateLink architecture, including the first implementations for Databricks and FileNet, with zero downtime.</p>
+            <div class="flow" aria-label="How the migration works">
+              <span class="chip">Databricks, S3, Kinesis</span>
+              <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              <span class="chip">VPC Endpoint</span>
+              <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              <span class="chip">PrivateLink</span>
+              <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              <span class="chip">Zero-downtime cutover</span>
+            </div>
+            <ul class="dots">
+              <li>Replaced agent-based connections that broke regularly with direct, private cloud links for 10 data sources.</li>
+              <li>Pioneered the VPC Endpoint and PrivateLink pattern for Databricks and FileNet integration.</li>
+              <li>Saved the team 36+ hours a year of connection maintenance and babysitting.</li>
+            </ul>
+            <div class="foot">
+              <p class="tech"><b>Built with</b> AWS VPC, PrivateLink, Databricks, S3, Kinesis, Palantir Foundry</p>
+            </div>
+          </article>
+
+          <article class="panel card span-4" data-reveal>
+            <p class="stat">$120K</p>
+            <h3>Platform cost optimization</h3>
+            <p class="meta">Data platform · The Hertz Corporation</p>
+            <p class="desc">Reworked how data moved and was processed across the platform: $120K a year saved, and everything runs 60% faster.</p>
+          </article>
+
+          <article class="panel card span-4" data-reveal style="--delay:100ms">
+            <p class="stat">70GB+</p>
+            <h3>Real-time analytics platform</h3>
+            <p class="meta">Streaming and batch · FCA Stellantis</p>
+            <p class="desc">Pipelines processing 70GB+ a day, serving 10K+ active users with sub-second queries across batch and streaming.</p>
+          </article>
+
+          <article class="panel card span-5" data-reveal>
+            <h3>RAC Directory app</h3>
+            <p class="meta">Internal tooling · The Hertz Corporation</p>
+            <p class="desc">A Palantir Foundry app that replaced a painful Excel process for 25 people. It now handles 10,000+ records automatically.</p>
+            <div class="foot"><p class="tech"><b>Built with</b> Palantir Foundry, Python</p></div>
+          </article>
+
+          <article class="panel card span-7" data-reveal style="--delay:100ms">
+            <h3>DEV and PROD environments at scale</h3>
+            <p class="meta">Platform engineering · The Hertz Corporation</p>
+            <p class="desc">Set up proper development and production environments for 15 use cases supporting 8,000+ users. Before this, people were basically testing in production.</p>
+            <div class="foot"><p class="tech"><b>Built with</b> Palantir Foundry, Databricks, Airflow</p></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= Experience ================= -->
+      <section id="experience" aria-labelledby="exp-title">
+        <div class="grid12 exp">
+          <div class="exp-left">
+            <div data-reveal>
+              <h2 id="exp-title" class="h2">Five years of data engineering</h2>
+              <p class="body-lg" style="margin-top:1.5rem">Pipelines and dashboards first, then cloud networking, platform cost, and leading a team.</p>
+            </div>
+            <aside class="panel terminal" data-reveal style="--delay:120ms">
+              <p class="cmd" aria-hidden="true"><span class="accent">$</span> cat ~/now</p>
+              <dl>
+                <div><dt>role</dt><dd>Data Engineer II, The Hertz Corporation (TCS)</dd></div>
+                <div><dt>focus</dt><dd>Cloud data platforms, cost and performance, mentoring</dd></div>
+                <div><dt>stack</dt><dd>Python, SQL, PySpark, AWS, Databricks, Foundry</dd></div>
+                <div><dt>based</dt><dd>Chicago, IL</dd></div>
+                <div><dt>open-to</dt><dd>Senior data engineering roles</dd></div>
+              </dl>
+            </aside>
+          </div>
+
+          <div class="exp-right" data-reveal style="--delay:80ms">
+            <div class="timeline-item">
+              <time>2023–now</time>
+              <div>
+                <h3>The Hertz Corporation</h3>
+                <p class="role">Data Engineer II</p>
+                <p class="where">via TCS · Chicago, IL</p>
+                <ul class="dots">
+                  <li>Built direct cloud connections with AWS VPC Endpoint and PrivateLink for 10 data sources, saving 36+ hours of maintenance a year.</li>
+                  <li>Cut platform costs by $120K a year while making processing 60% faster.</li>
+                  <li>Set up DEV and PROD environments for 15 use cases supporting 8,000+ users.</li>
+                  <li>Lead 5 engineers across time zones through code reviews, documentation, and knowledge-sharing, cutting support escalations significantly.</li>
+                  <li>Created the RAC Directory app in Palantir Foundry, now handling 10,000+ records for 25 people.</li>
+                </ul>
+                <div class="chips"><span class="chip">Palantir Foundry</span><span class="chip">AWS</span><span class="chip">Databricks</span><span class="chip">Python</span><span class="chip">Spark</span><span class="chip">Airflow</span></div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <time>2021–2023</time>
+              <div>
+                <h3>FCA Stellantis</h3>
+                <p class="role">Data Engineer</p>
+                <p class="where">via TCS · Michigan</p>
+                <ul class="dots">
+                  <li>Built end-to-end AWS and Databricks pipelines powering real-time dashboards for 2,000+ people.</li>
+                  <li>Created self-serve Palantir Foundry dashboards that cut decision-making time by 80%.</li>
+                  <li>Traced slow datasets through data lineage and optimized them, improving downstream performance by 30%.</li>
+                  <li>Wrote complex SQL with window functions for business reporting.</li>
+                </ul>
+                <div class="chips"><span class="chip">AWS S3</span><span class="chip">Redshift</span><span class="chip">Databricks</span><span class="chip">Apache Hive</span><span class="chip">SQL</span><span class="chip">Python</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= How I work ================= -->
+      <section id="approach" aria-labelledby="approach-title">
+        <div class="sec-head" data-reveal>
+          <div>
+            <h2 id="approach-title" class="h2 xl">How I work</h2>
+            <p class="body-lg">90% of data engineering is moving data from one place to another without breaking it. The other 10% is figuring out why it broke anyway.</p>
+          </div>
+        </div>
+        <dl class="dl-grid">
+          <div data-reveal><dt>Explain it plainly</dt><dd>I can walk a non-technical PM through VPC endpoints. The best engineers explain their work without making eyes glaze over.</dd></div>
+          <div data-reveal style="--delay:80ms"><dt>Mentor the team</dt><dd>Code reviews, documentation, and regular knowledge-sharing sessions to help engineers across time zones level up.</dd></div>
+          <div data-reveal><dt>Make it cheaper and faster</dt><dd>Platform work should pay for itself. Optimizing data movement saved $120K a year and made processing 60% faster.</dd></div>
+          <div data-reveal style="--delay:80ms"><dt>Solve real problems</dt><dd>The best code solves real problems, like replacing a spreadsheet that never should have been a database.</dd></div>
+        </dl>
+      </section>
+
+      <!-- ================= Side projects ================= -->
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="sec-head" data-reveal>
+          <div>
+            <h2 id="projects-title" class="h2 xl">Side projects</h2>
+            <p class="body-lg">Things I build after hours, mostly to scratch my own itch.</p>
+          </div>
+          <div class="sec-action">
+            <a href="https://github.com/adityacd" class="btn btn-secondary sm" target="_blank" rel="noopener">
+              <span>GitHub profile</span>
+              <span class="orb" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+            </a>
+          </div>
+        </div>
+        <div class="bento">
+          <article class="panel card span-6" data-reveal>
+            <div class="project-top">
+              <h3>HireTheFire AI</h3>
+              <span class="badge"><span class="lang" aria-hidden="true"></span>FastAPI · React</span>
+            </div>
+            <p class="desc">A personal job-search dashboard that scrapes LinkedIn, Indeed, and Glassdoor listings, tracks every application, and uses Claude to score each role against my resume with a 0–100% match and reasoning.</p>
+            <div class="foot">
+              <p class="tech"><b>Built with</b> FastAPI, React, Claude API</p>
+              <div class="links"><a class="ext" href="https://github.com/adityacd/HireTheFire" target="_blank" rel="noopener">GitHub ↗</a></div>
+            </div>
+          </article>
+          <article class="panel card span-6" data-reveal style="--delay:100ms">
+            <div class="project-top">
+              <h3>RigSage AI</h3>
+              <span class="badge"><span class="lang" aria-hidden="true"></span>TypeScript</span>
+            </div>
+            <p class="desc">A Windows system-tray app that streams live CPU, GPU, and RAM stats to a dark dashboard over a secure IPC bridge. Now adding AI-powered game settings recommendations and per-game profiles.</p>
+            <div class="foot">
+              <p class="tech"><b>Built with</b> Electron, React, TypeScript</p>
+              <div class="links"><a class="ext" href="https://github.com/adityacd/RigSage-AI" target="_blank" rel="noopener">GitHub ↗</a></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="panel toolkit" data-reveal>
+          <p class="cmd" aria-hidden="true"><span class="accent">$</span> ls ~/toolkit</p>
+          <div class="chips" aria-label="Toolkit">
+            <span class="chip">palantir-foundry</span><span class="chip">databricks</span><span class="chip">apache-spark</span><span class="chip">apache-airflow</span><span class="chip">snowflake</span><span class="chip">aws</span><span class="chip">azure</span><span class="chip">python</span><span class="chip">sql</span><span class="chip">pyspark</span><span class="chip">postgresql</span><span class="chip">etl-elt-design</span><span class="chip">data-modeling</span><span class="chip">performance-tuning</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Education ================= -->
+      <section id="education" aria-labelledby="edu-title">
+        <div class="sec-head" data-reveal>
+          <div><h2 id="edu-title" class="h2 xl">Education</h2></div>
+        </div>
+        <dl class="dl-grid">
+          <div data-reveal>
+            <dt><span class="sub">2019–2021 · Newark, NJ</span>M.S. Information Systems (Data Science)</dt>
+            <dd>New Jersey Institute of Technology. Specialized in data science, machine learning, and advanced analytics, with a focus on scalable data systems and predictive modeling.</dd>
+          </div>
+          <div data-reveal style="--delay:80ms">
+            <dt><span class="sub">2015–2019 · Mumbai, India</span>B.Tech. Electronics Engineering</dt>
+            <dd>Veermata Jijabai Technological Institute (VJTI). Electronics, signal processing, and embedded systems: the problem-solving foundation behind the data work.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ================= Beyond work ================= -->
+      <section id="beyond" aria-labelledby="beyond-title">
+        <div class="sec-head" data-reveal>
+          <div>
+            <h2 id="beyond-title" class="h2 xl">Beyond work</h2>
+            <p class="body-lg">When I'm not deep in the AWS console or writing Python, you'll find me…</p>
+          </div>
+        </div>
+        <div class="hobbies">
+          <div class="panel hobby" data-reveal><p class="tag">01 · pitch</p><h3>Playing soccer</h3><p>Weekday pick-up games and Sunday League in Chicago. Love watching it too.</p></div>
+          <div class="panel hobby" data-reveal style="--delay:60ms"><p class="tag">02 · console</p><h3>Gaming</h3><p>Unwinding in open worlds, where the only pipeline to worry about is a quest log.</p></div>
+          <div class="panel hobby" data-reveal style="--delay:120ms"><p class="tag">03 · gym</p><h3>Hitting the gym</h3><p>Yes, it's equally important.</p></div>
+          <div class="panel hobby" data-reveal><p class="tag">04 · road</p><h3>Running</h3><p>Still a beginner, turning into a real runner one mile at a time.</p></div>
+          <div class="panel hobby" data-reveal style="--delay:60ms"><p class="tag">05 · trail</p><h3>Hiking</h3><p>Wilderness trails and breathtaking views? I'm all in.</p></div>
+          <div class="panel hobby" data-reveal style="--delay:120ms"><p class="tag">06 · track</p><h3>Go-karting</h3><p>Apexing the corners is the real skill.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= Contact ================= -->
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="panel contact" data-reveal>
+          <h2 id="contact-title" class="h2 xl">Email is the best way to reach me.</h2>
+          <p class="body-lg" style="margin-top:1.25rem">I'm exploring senior data engineering roles where I can drive platform modernization, lead teams, and deliver measurable impact. If you're hiring or know someone who is, I'd love to chat.</p>
+          <div class="email-row">
+            <span class="email-addr">aditya.deshmukh.cd@gmail.com</span>
+            <button type="button" class="copy-btn" data-copy-email>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:aditya.deshmukh.cd@gmail.com" class="btn btn-primary">
+              <span>Open mail app</span>
+              <span class="orb" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+            </a>
+            <a href="https://www.linkedin.com/in/aditya-deshmukh-cd99/" class="btn btn-secondary" target="_blank" rel="noopener">
+              <span>LinkedIn</span>
+              <span class="orb" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+            </a>
+            <a href="Aditya_Deshmukh_Resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener">
+              <span>Resume</span>
+              <span class="orb" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v9M4 8l4 4 4-4"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>© <span id="year">2026</span> Aditya Deshmukh · Chicago, IL</p>
+    <div class="links">
+      <a href="https://github.com/adityacd" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/aditya-deshmukh-cd99/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <!-- Shared email popover (moved next to whichever trigger opens it) -->
+  <div class="popover" id="email-popover" role="menu">
+    <p class="popover-label">aditya.deshmukh.cd@gmail.com</p>
+    <button type="button" class="popover-item" role="menuitem" data-copy-email>Copy email address</button>
+    <a class="popover-item" role="menuitem" href="mailto:aditya.deshmukh.cd@gmail.com">Open mail app</a>
+  </div>
+
+  <script>
+  (() => {
+    const EMAIL = 'aditya.deshmukh.cd@gmail.com';
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    $('#year').textContent = new Date().getFullYear();
+
+    // ---- Toast + copy email ----
+    const toast = $('#toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
     }
-
-    // Start typing animation when page loads
-    window.addEventListener('load', () => {
-        setTimeout(typeTagline, 1000); // Start after 1 second delay
+    async function copyEmail(btn) {
+      try { await navigator.clipboard.writeText(EMAIL); }
+      catch {
+        const t = document.createElement('textarea');
+        t.value = EMAIL; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      showToast('Copied ' + EMAIL);
+      if (btn && btn.classList.contains('copy-btn')) {
+        btn.classList.add('copied'); btn.querySelector('span').textContent = 'Copied';
+        setTimeout(() => { btn.classList.remove('copied'); btn.querySelector('span').textContent = 'Copy'; }, 1800);
+      }
+    }
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-copy-email]');
+      if (b) { copyEmail(b); closePopover(); }
     });
-</script>
 
+    // ---- Email popover ----
+    const pop = $('#email-popover');
+    let popTrigger = null;
+    function closePopover() {
+      pop.classList.remove('open');
+      if (popTrigger) popTrigger.setAttribute('aria-expanded', 'false');
+      popTrigger = null;
+    }
+    $$('[data-email-menu]').forEach((btn) => btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (popTrigger === btn) return closePopover();
+      closePopover();
+      btn.parentElement.appendChild(pop);
+      popTrigger = btn;
+      btn.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => pop.classList.add('open'));
+      pop.querySelector('.popover-item').focus({ preventScroll: true });
+    }));
+    document.addEventListener('click', (e) => { if (popTrigger && !pop.contains(e.target)) closePopover(); });
+
+    // ---- Mobile drawer ----
+    const drawer = $('#drawer');
+    const setDrawer = (open) => {
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    $('[data-open-drawer]').addEventListener('click', () => setDrawer(true));
+    $('[data-close-drawer]').addEventListener('click', () => setDrawer(false));
+    $$('#drawer a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+
+    // ---- Command palette ----
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    $('[data-kbd]').textContent = isMac ? '⌘K' : 'Ctrl K';
+    const palette = $('#palette'), input = $('#palette-input'), list = $('#palette-list');
+    const go = (hash) => () => { document.querySelector(hash).scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', hash); };
+    const open = (url) => () => window.open(url, '_blank', 'noopener');
+    const commands = [
+      { group: 'Sections', label: 'Systems I\'ve built', meta: '#work', run: go('#work') },
+      { group: 'Sections', label: 'Experience', meta: '#experience', run: go('#experience') },
+      { group: 'Sections', label: 'How I work', meta: '#approach', run: go('#approach') },
+      { group: 'Sections', label: 'Side projects', meta: '#projects', run: go('#projects') },
+      { group: 'Sections', label: 'Education', meta: '#education', run: go('#education') },
+      { group: 'Sections', label: 'Beyond work', meta: '#beyond', run: go('#beyond') },
+      { group: 'Sections', label: 'Contact', meta: '#contact', run: go('#contact') },
+      { group: 'Projects', label: 'HireTheFire AI', meta: 'GitHub ↗', run: open('https://github.com/adityacd/HireTheFire') },
+      { group: 'Projects', label: 'RigSage AI', meta: 'GitHub ↗', run: open('https://github.com/adityacd/RigSage-AI') },
+      { group: 'Actions', label: 'Copy email address', meta: EMAIL, run: () => copyEmail() },
+      { group: 'Actions', label: 'Open mail app', meta: 'mailto ↗', run: () => { location.href = 'mailto:' + EMAIL; } },
+      { group: 'Actions', label: 'Download resume', meta: 'PDF ↗', run: open('Aditya_Deshmukh_Resume.pdf') },
+      { group: 'Actions', label: 'LinkedIn profile', meta: 'linkedin.com ↗', run: open('https://www.linkedin.com/in/aditya-deshmukh-cd99/') },
+      { group: 'Actions', label: 'GitHub profile', meta: 'github.com/adityacd ↗', run: open('https://github.com/adityacd') },
+    ];
+    let filtered = commands, active = 0;
+    function render() {
+      const q = input.value.trim().toLowerCase();
+      filtered = commands.filter((c) => (c.label + ' ' + c.meta + ' ' + c.group).toLowerCase().includes(q));
+      active = Math.min(active, Math.max(filtered.length - 1, 0));
+      if (!filtered.length) { list.innerHTML = '<p class="palette-empty">No matching commands.</p>'; return; }
+      let html = '', last = '';
+      filtered.forEach((c, i) => {
+        if (c.group !== last) { html += `<p class="palette-group">${c.group}</p>`; last = c.group; }
+        html += `<button type="button" class="palette-item" role="option" data-i="${i}" aria-selected="${i === active}"><span>${c.label}</span><span class="palette-meta">${c.meta}</span></button>`;
+      });
+      list.innerHTML = html;
+    }
+    function openPalette() { input.value = ''; active = 0; render(); palette.showModal(); input.focus(); }
+    function runActive(i = active) { const c = filtered[i]; if (!c) return; palette.close(); c.run(); }
+    $('[data-open-palette]').addEventListener('click', openPalette);
+    $('[data-close-palette]').addEventListener('click', () => palette.close());
+    palette.addEventListener('click', (e) => { if (e.target === palette) palette.close(); });
+    list.addEventListener('click', (e) => { const b = e.target.closest('.palette-item'); if (b) runActive(+b.dataset.i); });
+    list.addEventListener('mousemove', (e) => {
+      const b = e.target.closest('.palette-item');
+      if (b && +b.dataset.i !== active) { active = +b.dataset.i; $$('.palette-item', list).forEach((x) => x.setAttribute('aria-selected', String(+x.dataset.i === active))); }
+    });
+    input.addEventListener('input', () => { active = 0; render(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!filtered.length) return;
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + filtered.length) % filtered.length;
+        render();
+        $('.palette-item[aria-selected="true"]', list)?.scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') { e.preventDefault(); runActive(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.open ? palette.close() : openPalette(); }
+      if (e.key === 'Escape') { closePopover(); setDrawer(false); }
+    });
+
+    // ---- Current-section highlight in nav ----
+    const navLinks = $$('.nav-pill a.nav-link[href^="#"]:not(.wordmark)');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach((s) => sectionObserver.observe(s));
+
+    // ---- Reveal on scroll ----
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('visible'); revealObserver.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    $$('[data-reveal]').forEach((el) => revealObserver.observe(el));
+  })();
+  </script>
 </body>
 </html>
